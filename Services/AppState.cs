@@ -22,14 +22,5 @@ public static class AppState
         RepoChanged?.Invoke();
     }
 
-    public static void SetGitPath(string? path)
-    {
-        GitPath = path;
-    }
-
-    public static void LoadFromSettings()
-    {
-        var s = SettingsService.Load();
-        GitPath = s.GitPath;
-    }
+    // 【修复】删除了无用的 SetGitPath 和 LoadFromSettings
 }

@@ -2,6 +2,7 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:l="using:WinUI3Localizer"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
       NavigationCacheMode="Required">
@@ -12,7 +13,7 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Margin="30,24,30,12">
-            <TextBlock x:Uid="AboutTitle" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock l:Uids.Uid="AboutTitle" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" />
         </Grid>
 
         <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
@@ -28,20 +29,20 @@
                     <Border Grid.Column="0" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
                         <StackPanel Spacing="8">
                             <TextBlock Text="FluentGit" FontSize="18" FontWeight="Bold"/>
-                            <TextBlock x:Uid="AboutVersionHeader" FontSize="12" Foreground="Gray"/>
+                            <TextBlock l:Uids.Uid="AboutVersionHeader" FontSize="12" Foreground="Gray"/>
                             <TextBlock x:Name="AppVersionText" FontSize="14" FontWeight="SemiBold"/>
-                            <TextBlock x:Uid="AboutUpdateStatus" FontSize="12" Foreground="Gray" Margin="0,8,0,0"/>
+                            <TextBlock l:Uids.Uid="AboutUpdateStatus" FontSize="12" Foreground="Gray" Margin="0,8,0,0"/>
                             
                             <!-- 更新按钮 -->
-                            <Button x:Name="CheckUpdateBtn" x:Uid="AboutCheckUpdate" Click="CheckUpdateBtn_Click" Margin="0,10,0,0" />
+                            <Button x:Name="CheckUpdateBtn" l:Uids.Uid="AboutCheckUpdate" Click="CheckUpdateBtn_Click" Margin="0,10,0,0" />
                         </StackPanel>
                     </Border>
 
                     <!-- 协议卡片 -->
                     <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
                         <StackPanel Spacing="8">
-                            <TextBlock x:Uid="AboutLicenseHeader" FontSize="16" FontWeight="SemiBold"/>
-                            <TextBlock x:Uid="AboutLicenseDesc" FontSize="13" Foreground="Gray"/>
+                            <TextBlock l:Uids.Uid="AboutLicenseHeader" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock l:Uids.Uid="AboutLicenseDesc" FontSize="13" Foreground="Gray"/>
                             
                             <TextBlock Text="GitHub" FontSize="14" FontWeight="SemiBold" Margin="0,20,0,0"/>
                             <HyperlinkButton Content="Repository" NavigateUri="https://github.com/SysBoxerandMinecraft/FluentGitDesktop-Dev" Padding="0"/>
@@ -52,7 +53,7 @@
                 
                 <!-- 致谢 -->
                 <StackPanel Spacing="10">
-                    <TextBlock x:Uid="AboutContributors" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock l:Uids.Uid="AboutContributors" FontSize="20" FontWeight="SemiBold"/>
                     <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
                         <StackPanel Spacing="8">
                             <TextBlock Text="WinUI 3 (Windows App SDK)" />

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace FluentGit.Services;
 
@@ -42,7 +43,6 @@ public static partial class GitService
     }
 
     // ========== 通用：执行 git 命令并返回结果 ==========
-    // 使用 ArgumentList，避免命令拼接带来的转义 / 注入问题
     private static (int ExitCode, string Output, string Error) RunGit(
         string gitExePath,
         IEnumerable<string> args,
@@ -64,10 +64,12 @@ public static partial class GitService
         using var process = new Process { StartInfo = psi };
         process.Start();
 
-        string output = process.StandardOutput.ReadToEnd();
-        string error = process.StandardError.ReadToEnd();
+        // 【修复死锁】异步读取输出和错误流
+        var outputTask = process.StandardOutput.ReadToEndAsync();
+        var errorTask = process.StandardError.ReadToEndAsync();
+
         process.WaitForExit();
 
-        return (process.ExitCode, output, error);
+        return (process.ExitCode, outputTask.Result, errorTask.Result);
     }
 }

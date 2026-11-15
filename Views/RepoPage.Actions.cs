@@ -21,7 +21,7 @@ public sealed partial class RepoPage
         var repoPath = AppState.CurrentRepoPath;
         if (string.IsNullOrEmpty(repoPath) || !Directory.Exists(repoPath))
         {
-            ShowInfoBar(Loc.GetString("CommonError"), Loc.GetString("RepoErrNoRepo"), InfoBarSeverity.Error);
+            ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), App.Localizer.GetLocalizedString("RepoErrNoRepo"), InfoBarSeverity.Error);
             return;
         }
 
@@ -29,7 +29,7 @@ public sealed partial class RepoPage
         string? gitPath = settings.GitPath;
         if (string.IsNullOrEmpty(gitPath) || !File.Exists(gitPath))
         {
-            ShowInfoBar(Loc.GetString("CommonError"), Loc.GetString("RepoErrGitPath"), InfoBarSeverity.Error);
+            ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), App.Localizer.GetLocalizedString("RepoErrGitPath"), InfoBarSeverity.Error);
             return;
         }
 
@@ -37,24 +37,24 @@ public sealed partial class RepoPage
         {
             _isBusy = true;
             if (!string.IsNullOrEmpty(startMessage))
-                ShowInfoBar(Loc.GetString("CommonInfo"), startMessage, InfoBarSeverity.Informational);
+                ShowInfoBar(App.Localizer.GetLocalizedString("CommonInfo"), startMessage, InfoBarSeverity.Informational);
 
             var result = await action(gitPath, repoPath);
 
             if (result.Success)
             {
-                ShowInfoBar(Loc.GetString("CommonSuccess"), result.Message, InfoBarSeverity.Success);
+                ShowInfoBar(App.Localizer.GetLocalizedString("CommonSuccess"), result.Message, InfoBarSeverity.Success);
                 onSuccess?.Invoke();
             }
             else
             {
-                ShowInfoBar(Loc.GetString("CommonError"), result.Message, InfoBarSeverity.Error);
+                ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), result.Message, InfoBarSeverity.Error);
             }
         }
         catch (Exception ex)
         {
             AppLogger.Error(TAG, $"{operationName} 异常: {ex.Message}");
-            ShowInfoBar(Loc.GetString("CommonError"), string.Format(Loc.GetString("RepoErrActionFailed"), ex.Message), InfoBarSeverity.Error);
+            ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), string.Format(App.Localizer.GetLocalizedString("RepoErrActionFailed"), ex.Message), InfoBarSeverity.Error);
         }
         finally
         {
@@ -67,22 +67,22 @@ public sealed partial class RepoPage
     {
         if (_isBusy) return;
         string path = RepoPathTextBox.Text.Trim();
-        if (string.IsNullOrEmpty(path)) { ShowInfoBar(Loc.GetString("CommonWarning"), Loc.GetString("RepoErrInitPath"), InfoBarSeverity.Warning); return; }
-        if (!Directory.Exists(path)) { ShowInfoBar(Loc.GetString("CommonError"), Loc.GetString("RepoErrInitNotExist"), InfoBarSeverity.Error); return; }
-        if (GitService.IsGitRepository(path)) { ShowInfoBar(Loc.GetString("CommonInfo"), Loc.GetString("RepoErrInitAlready"), InfoBarSeverity.Informational); return; }
+        if (string.IsNullOrEmpty(path)) { ShowInfoBar(App.Localizer.GetLocalizedString("CommonWarning"), App.Localizer.GetLocalizedString("RepoErrInitPath"), InfoBarSeverity.Warning); return; }
+        if (!Directory.Exists(path)) { ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), App.Localizer.GetLocalizedString("RepoErrInitNotExist"), InfoBarSeverity.Error); return; }
+        if (GitService.IsGitRepository(path)) { ShowInfoBar(App.Localizer.GetLocalizedString("CommonInfo"), App.Localizer.GetLocalizedString("RepoErrInitAlready"), InfoBarSeverity.Informational); return; }
 
         var settings = SettingsService.Load();
         string? gitPath = settings.GitPath;
-        if (string.IsNullOrEmpty(gitPath) || !File.Exists(gitPath)) { ShowInfoBar(Loc.GetString("CommonError"), Loc.GetString("RepoErrGitPath"), InfoBarSeverity.Error); return; }
+        if (string.IsNullOrEmpty(gitPath) || !File.Exists(gitPath)) { ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), App.Localizer.GetLocalizedString("RepoErrGitPath"), InfoBarSeverity.Error); return; }
 
         try
         {
             _isBusy = true;
             bool success = GitService.InitRepository(gitPath, path);
-            if (success) ShowInfoBar(Loc.GetString("CommonSuccess"), string.Format(Loc.GetString("RepoInitSuccess"), path), InfoBarSeverity.Success);
-            else ShowInfoBar(Loc.GetString("CommonError"), Loc.GetString("RepoInitFailed"), InfoBarSeverity.Error);
+            if (success) ShowInfoBar(App.Localizer.GetLocalizedString("CommonSuccess"), string.Format(App.Localizer.GetLocalizedString("RepoInitSuccess"), path), InfoBarSeverity.Success);
+            else ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), App.Localizer.GetLocalizedString("RepoInitFailed"), InfoBarSeverity.Error);
         }
-        catch (Exception ex) { AppLogger.Error(TAG, $"git init 异常: {ex.Message}"); ShowInfoBar(Loc.GetString("CommonError"), ex.Message, InfoBarSeverity.Error); }
+        catch (Exception ex) { AppLogger.Error(TAG, $"git init 异常: {ex.Message}"); ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), ex.Message, InfoBarSeverity.Error); }
         finally { _isBusy = false; }
     }
 
@@ -110,14 +110,14 @@ public sealed partial class RepoPage
                 RepoNameDisplay.Text = Path.GetFileName(repoPath);
                 RepoNameDisplay.Visibility = Visibility.Visible;
                 UpdateCloneUI();
-                ShowInfoBar(Loc.GetString("CommonSuccess"), string.Format(Loc.GetString("RepoOpenSuccess"), Path.GetFileName(repoPath)), InfoBarSeverity.Success);
+                ShowInfoBar(App.Localizer.GetLocalizedString("CommonSuccess"), string.Format(App.Localizer.GetLocalizedString("RepoOpenSuccess"), Path.GetFileName(repoPath)), InfoBarSeverity.Success);
             }
             else
             {
-                ShowInfoBar(Loc.GetString("CommonError"), Loc.GetString("RepoOpenNotGit"), InfoBarSeverity.Error);
+                ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), App.Localizer.GetLocalizedString("RepoOpenNotGit"), InfoBarSeverity.Error);
             }
         }
-        catch (Exception ex) { ShowInfoBar(Loc.GetString("CommonError"), ex.Message, InfoBarSeverity.Error); }
+        catch (Exception ex) { ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), ex.Message, InfoBarSeverity.Error); }
         finally { _isBusy = false; }
     }
 
@@ -134,54 +134,54 @@ public sealed partial class RepoPage
         try
         {
             _isBusy = true;
-            ShowInfoBar(Loc.GetString("CommonInfo"), Loc.GetString("RepoStatusPulling"), InfoBarSeverity.Informational);
+            ShowInfoBar(App.Localizer.GetLocalizedString("CommonInfo"), App.Localizer.GetLocalizedString("RepoStatusPulling"), InfoBarSeverity.Informational);
             var result = await Task.Run(() => GitService.PullRepository(gitPath, repoPath));
 
             if (result.Success)
             {
-                ShowInfoBar(Loc.GetString("CommonSuccess"), result.Message, InfoBarSeverity.Success);
-                RefreshChangeStatus();
+                ShowInfoBar(App.Localizer.GetLocalizedString("CommonSuccess"), result.Message, InfoBarSeverity.Success);
+                _ = RefreshChangeStatusAsync();
             }
             else
             {
                 var conflicts = await Task.Run(() => GitService.GetConflictedFiles(gitPath, repoPath));
                 if (conflicts.Count > 0) await ShowConflictDialogAsync(repoPath, conflicts);
-                else ShowInfoBar(Loc.GetString("CommonError"), result.Message, InfoBarSeverity.Error);
+                else ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), result.Message, InfoBarSeverity.Error);
             }
         }
-        catch (Exception ex) { ShowInfoBar(Loc.GetString("CommonError"), string.Format(Loc.GetString("RepoErrActionFailed"), ex.Message), InfoBarSeverity.Error); }
+        catch (Exception ex) { ShowInfoBar(App.Localizer.GetLocalizedString("CommonError"), string.Format(App.Localizer.GetLocalizedString("RepoErrActionFailed"), ex.Message), InfoBarSeverity.Error); }
         finally { _isBusy = false; }
     }
 
     // ========== 获取远程信息 ==========
     private async void OnFetchRepository(object sender, RoutedEventArgs e)
     {
-        await ExecuteGitOperationAsync("OnFetchRepository", async (git, repo) => { var r = await Task.Run(() => GitService.FetchRepository(git, repo)); return (r.Success, r.Message); }, startMessage: Loc.GetString("RepoStatusFetching"));
+        await ExecuteGitOperationAsync("OnFetchRepository", async (git, repo) => { var r = await Task.Run(() => GitService.FetchRepository(git, repo)); return (r.Success, r.Message); }, startMessage: App.Localizer.GetLocalizedString("RepoStatusFetching"));
     }
 
     // ========== 全部暂存 ==========
     private async void OnAddAll(object sender, RoutedEventArgs e)
     {
-        await ExecuteGitOperationAsync("OnAddAll", async (git, repo) => { var r = await Task.Run(() => GitService.AddAll(git, repo)); return (r.Success, r.Message); }, onSuccess: RefreshChangeStatus);
+        await ExecuteGitOperationAsync("OnAddAll", async (git, repo) => { var r = await Task.Run(() => GitService.AddAll(git, repo)); return (r.Success, r.Message); }, onSuccess: () => _ = RefreshChangeStatusAsync());
     }
 
     // ========== 提交 ==========
     private async void OnCommit(object sender, RoutedEventArgs e)
     {
         string message = CommitMessageTextBox.Text.Trim();
-        if (string.IsNullOrEmpty(message)) { ShowInfoBar(Loc.GetString("CommonWarning"), Loc.GetString("RepoErrNoCommitMsg"), InfoBarSeverity.Warning); return; }
-        await ExecuteGitOperationAsync("OnCommit", async (git, repo) => { var r = await Task.Run(() => GitService.Commit(git, repo, message)); return (r.Success, r.Message); }, onSuccess: () => { CommitMessageTextBox.Text = ""; RefreshChangeStatus(); });
+        if (string.IsNullOrEmpty(message)) { ShowInfoBar(App.Localizer.GetLocalizedString("CommonWarning"), App.Localizer.GetLocalizedString("RepoErrNoCommitMsg"), InfoBarSeverity.Warning); return; }
+        await ExecuteGitOperationAsync("OnCommit", async (git, repo) => { var r = await Task.Run(() => GitService.Commit(git, repo, message)); return (r.Success, r.Message); }, onSuccess: () => { CommitMessageTextBox.Text = ""; _ = RefreshChangeStatusAsync(); });
     }
 
-    private void OnRefreshChangeStatus(object sender, RoutedEventArgs e) => RefreshChangeStatus();
+    private void OnRefreshChangeStatus(object sender, RoutedEventArgs e) => _ = RefreshChangeStatusAsync();
 
     // ========== 推送 ==========
     private async void OnPushRepository(object sender, RoutedEventArgs e)
     {
-        await ExecuteGitOperationAsync("OnPushRepository", async (git, repo) => { var r = await Task.Run(() => GitService.PushRepository(git, repo)); return (r.Success, r.Message); }, startMessage: Loc.GetString("RepoStatusPushing"));
+        await ExecuteGitOperationAsync("OnPushRepository", async (git, repo) => { var r = await Task.Run(() => GitService.PushRepository(git, repo)); return (r.Success, r.Message); }, startMessage: App.Localizer.GetLocalizedString("RepoStatusPushing"));
     }
 
-    // ========== 暂存单个文件 (新增) ==========
+    // ========== 暂存单个文件 ==========
     private async void OnStageSingleFileClick(object sender, RoutedEventArgs e)
     {
         if (_isBusy) return;
@@ -194,11 +194,11 @@ public sealed partial class RepoPage
             _isBusy = true;
             await Task.Run(() => GitService.StageFile(gitPath, repoPath, filePath));
             _isBusy = false;
-            RefreshChangeStatus();
+            _ = RefreshChangeStatusAsync();
         }
     }
 
-    // ========== 放弃单个文件的修改 (新增) ==========
+    // ========== 放弃单个文件的修改 ==========
     private async void OnDiscardSingleFileClick(object sender, RoutedEventArgs e)
     {
         if (_isBusy) return;
@@ -206,10 +206,10 @@ public sealed partial class RepoPage
         {
             var dialog = new ContentDialog
             {
-                Title = Loc.GetString("RepoDiscardConfirmTitle"),
-                Content = string.Format(Loc.GetString("RepoDiscardConfirmDesc"), filePath),
-                PrimaryButtonText = Loc.GetString("RepoDiscardBtnYes"),
-                CloseButtonText = Loc.GetString("RepoDiscardBtnNo"),
+                Title = App.Localizer.GetLocalizedString("RepoDiscardConfirmTitle"),
+                Content = string.Format(App.Localizer.GetLocalizedString("RepoDiscardConfirmDesc"), filePath),
+                PrimaryButtonText = App.Localizer.GetLocalizedString("RepoDiscardBtnYes"),
+                CloseButtonText = App.Localizer.GetLocalizedString("RepoDiscardBtnNo"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = this.XamlRoot
             };
@@ -223,7 +223,7 @@ public sealed partial class RepoPage
                 _isBusy = true;
                 await Task.Run(() => GitService.DiscardChanges(gitPath, repoPath, filePath));
                 _isBusy = false;
-                RefreshChangeStatus();
+                _ = RefreshChangeStatusAsync();
             }
         }
     }

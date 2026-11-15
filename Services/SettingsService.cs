@@ -2,8 +2,8 @@ using System;
 using System.IO;
 using System.Text.Json;
 using System.Threading;
-using System.Collections.Generic; // 新增
-using System.Linq; // 新增
+using System.Collections.Generic;
+using System.Linq;
 
 namespace FluentGit.Services;
 
@@ -15,8 +15,6 @@ public class AppSettings
     public bool FilterBuildArtifacts { get; set; } = true;
     public string? BackdropType { get; set; }
     public string? Language { get; set; } = "zh-CN"; 
-    
-    // 新增：最近打开的仓库列表
     public List<string> RecentRepos { get; set; } = new();
 }
 
@@ -24,8 +22,11 @@ public static class SettingsService
 {
     private const string TAG = "SettingsService";
 
+    // 【修复】改用 LocalApplicationData
     private static readonly string _settingsPath = Path.Combine(
-        AppContext.BaseDirectory, "Setting", "settings.json"
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "FluentGit",
+        "settings.json"
     );
 
     static SettingsService()
@@ -52,9 +53,7 @@ public static class SettingsService
                 var settings = JsonSerializer.Deserialize<AppSettings>(json);
                 if (settings != null)
                 {
-                    if (string.IsNullOrEmpty(settings.Language))
-                        settings.Language = "zh-CN";
-                    // 清理已被用户删除的无效路径
+                    if (string.IsNullOrEmpty(settings.Language)) settings.Language = "zh-CN";
                     settings.RecentRepos = settings.RecentRepos.Where(Directory.Exists).ToList();
                     return settings;
                 }
@@ -90,21 +89,15 @@ public static class SettingsService
         }
     }
 
-    // 新增：添加最近打开的仓库
     public static void AddRecentRepo(string path)
     {
         if (string.IsNullOrEmpty(path) || !Directory.Exists(path)) return;
         
         var settings = Load();
-        // 如果已存在，先移除
         settings.RecentRepos.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
-        // 插到最前面
         settings.RecentRepos.Insert(0, path);
-        
-        // 最多保留 8 个
         if (settings.RecentRepos.Count > 8)
             settings.RecentRepos = settings.RecentRepos.Take(8).ToList();
-            
         Save(settings);
     }
 }

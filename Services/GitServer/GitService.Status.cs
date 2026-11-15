@@ -23,7 +23,7 @@ public static partial class GitService
                 {
                     X = line[0],
                     Y = line[1],
-                    Path = line[3..].Trim('"') // 去除可能存在的引号
+                    Path = line[3..].Trim('"')
                 });
             }
             return entries;
@@ -45,25 +45,24 @@ public static partial class GitService
         return (modified, added, untracked);
     }
 
-    // ========== 新增：暂存单个文件 ==========
+    // ========== 暂存单个文件 ==========
     public static (bool Success, string Message) StageFile(string gitExePath, string repoPath, string filePath)
     {
         try
         {
             var (code, _, error) = RunGit(gitExePath, new[] { "add", filePath }, repoPath);
-            return code == 0 ? (true, "暂存成功") : (false, error.Trim());
+            return code == 0 ? (true, App.Localizer.GetLocalizedString("GitStageSuccess")) : (false, error.Trim());
         }
         catch (Exception ex) { return (false, ex.Message); }
     }
 
-    // ========== 新增：放弃单文件的修改 ==========
+    // ========== 放弃单文件的修改 ==========
     public static (bool Success, string Message) DiscardChanges(string gitExePath, string repoPath, string filePath)
     {
         try
         {
-            // 使用 restore 命令，兼容性更好
             var (code, _, error) = RunGit(gitExePath, new[] { "restore", filePath }, repoPath);
-            return code == 0 ? (true, "已放弃修改") : (false, error.Trim());
+            return code == 0 ? (true, App.Localizer.GetLocalizedString("GitDiscardSuccess")) : (false, error.Trim());
         }
         catch (Exception ex) { return (false, ex.Message); }
     }

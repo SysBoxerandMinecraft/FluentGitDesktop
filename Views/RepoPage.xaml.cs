@@ -142,23 +142,23 @@ public sealed partial class RepoPage : Page
             RepoNameDisplay.Text = Path.GetFileName(repoPath);
             RepoNameDisplay.Visibility = Visibility.Visible;
             UpdateCloneUI();
-            ShowInfoBar(Loc.GetString("CommonSuccess"), string.Format(Loc.GetString("RepoOpenSuccess"), Path.GetFileName(repoPath)), InfoBarSeverity.Success);
+            ShowInfoBar(App.Localizer.GetLocalizedString("CommonSuccess"), string.Format(App.Localizer.GetLocalizedString("RepoOpenSuccess"), Path.GetFileName(repoPath)), InfoBarSeverity.Success);
         }
     }
 
     private async Task ShowConflictDialogAsync(string repoPath, List<string> conflicts)
     {
         var panel = new StackPanel { Spacing = 12 };
-        panel.Children.Add(new TextBlock { Text = Loc.GetString("ConflictDesc"), TextWrapping = TextWrapping.Wrap, Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] });
+        panel.Children.Add(new TextBlock { Text = App.Localizer.GetLocalizedString("ConflictDesc"), TextWrapping = TextWrapping.Wrap, Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] });
         var listView = new ListView { ItemsSource = conflicts, MaxHeight = 200, SelectionMode = ListViewSelectionMode.None, BorderThickness = new Thickness(1), BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"], CornerRadius = new CornerRadius(4), Padding = new Thickness(4) };
         panel.Children.Add(listView);
 
         var dialog = new ContentDialog
         {
-            Title = Loc.GetString("ConflictTitle"),
+            Title = App.Localizer.GetLocalizedString("ConflictTitle"),
             Content = new ScrollViewer { Content = panel },
-            PrimaryButtonText = Loc.GetString("ConflictOpenFolder"),
-            CloseButtonText = Loc.GetString("ConflictOK"),
+            PrimaryButtonText = App.Localizer.GetLocalizedString("ConflictOpenFolder"),
+            CloseButtonText = App.Localizer.GetLocalizedString("ConflictOK"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = this.XamlRoot
         };

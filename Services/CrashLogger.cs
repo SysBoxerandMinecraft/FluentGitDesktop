@@ -6,8 +6,10 @@ namespace FluentGit.Services;
 
 public static class CrashLogger
 {
-    // 修改这里
-    private static readonly string LogDir = Path.Combine(AppContext.BaseDirectory, "Setting", "logs");
+    // 【修复】改用 LocalApplicationData
+    private static readonly string LogDir = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "FluentGit", "logs");
 
     private static readonly object _lock = new();
 
@@ -34,8 +36,6 @@ public static class CrashLogger
                 File.AppendAllText(file, sb.ToString(), Encoding.UTF8);
             }
         }
-        catch
-        {
-        }
+        catch { }
     }
 }

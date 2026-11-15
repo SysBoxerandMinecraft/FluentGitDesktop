@@ -9,12 +9,12 @@ namespace FluentGit.Views;
 
 public sealed partial class RepoPage
 {
-    private async void RefreshChangeStatus()
+    private async Task RefreshChangeStatusAsync()
     {
         var repoPath = AppState.CurrentRepoPath;
         if (string.IsNullOrEmpty(repoPath) || !Directory.Exists(repoPath))
         {
-            ChangeStatusText.Text = Loc.GetString("RepoStatusUnopened");
+            ChangeStatusText.Text = App.Localizer.GetLocalizedString("RepoStatusUnopened");
             StatusListView.ItemsSource = null;
             return;
         }
@@ -23,32 +23,33 @@ public sealed partial class RepoPage
         string? gitPath = settings.GitPath;
         if (string.IsNullOrEmpty(gitPath) || !File.Exists(gitPath))
         {
-            ChangeStatusText.Text = Loc.GetString("RepoErrGitPath");
+            ChangeStatusText.Text = App.Localizer.GetLocalizedString("RepoErrGitPath");
             StatusListView.ItemsSource = null;
             return;
         }
 
         try
         {
-            ChangeStatusText.Text = Loc.GetString("RepoStatusReading");
+            ChangeStatusText.Text = App.Localizer.GetLocalizedString("RepoStatusReading");
 
             var entries = await Task.Run(() => GitService.GetStatus(repoPath, gitPath));
 
             if (entries.Count == 0)
             {
-                ChangeStatusText.Text = Loc.GetString("RepoClean");
+                ChangeStatusText.Text = App.Localizer.GetLocalizedString("RepoClean");
                 StatusListView.ItemsSource = null;
             }
             else
             {
-                ChangeStatusText.Text = $"当前共有 {entries.Count} 个变更文件";
+                // 去除了硬编码，使用 App.Localizer 获取
+                ChangeStatusText.Text = string.Format(App.Localizer.GetLocalizedString("RepoStatusChangedCount"), entries.Count);
                 StatusListView.ItemsSource = entries;
             }
         }
         catch (Exception ex)
         {
             AppLogger.Error(TAG, $"RefreshChangeStatus 异常: {ex.Message}");
-            ChangeStatusText.Text = Loc.GetString("RepoStatusReadFailed");
+            ChangeStatusText.Text = App.Localizer.GetLocalizedString("RepoStatusReadFailed");
         }
     }
 
@@ -60,7 +61,7 @@ public sealed partial class RepoPage
         {
             RepoOpsPanel.Visibility = Visibility.Visible;
             CommitPanel.Visibility = Visibility.Visible;
-            RefreshChangeStatus();
+            _ = RefreshChangeStatusAsync();
         }
         else
         {

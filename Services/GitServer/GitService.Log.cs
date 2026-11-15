@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace FluentGit.Services;
 
-// ========== 提交记录模型（顶级类，方便 XAML x:DataType 使用） ==========
 public class GitCommit
 {
     public string Hash { get; set; } = "";
@@ -35,17 +34,19 @@ public class GitCommit
             var now = DateTime.Now;
             var diff = now - local;
 
-            if (diff.TotalSeconds < 60) return "刚刚";
-            if (diff.TotalMinutes < 60) return $"{(int)diff.TotalMinutes} 分钟前";
+            // 【修复】使用 Localizer
+            if (diff.TotalSeconds < 60) return App.Localizer.GetLocalizedString("HistoryTimeJustNow");
+            if (diff.TotalMinutes < 60) return string.Format(App.Localizer.GetLocalizedString("HistoryTimeMinutesAgo"), (int)diff.TotalMinutes);
 
             if (local.Date == now.Date)
-                return $"{(int)diff.TotalHours} 小时前";
+                return string.Format(App.Localizer.GetLocalizedString("HistoryTimeHoursAgo"), (int)diff.TotalHours);
 
             if (local.Date == now.Date.AddDays(-1))
-                return $"昨天 {local:HH:mm}";
+                return string.Format(App.Localizer.GetLocalizedString("HistoryTimeYesterday"), local.ToString("HH:mm"));
 
             if (local.Date > now.Date.AddDays(-7))
             {
+                // 这里的星期也可以本地化，暂时保留数组，或换成 Localizer
                 string[] weekdays = { "周日", "周一", "周二", "周三", "周四", "周五", "周六" };
                 return $"{weekdays[(int)local.DayOfWeek]} {local:HH:mm}";
             }
@@ -68,8 +69,6 @@ public static partial class GitService
 
         try
         {
-            // %x1f = Unit Separator，字段分隔
-            // %x1e = Record Separator，记录分隔
             var (code, output, error) = RunGit(
                 gitExePath,
                 new[]

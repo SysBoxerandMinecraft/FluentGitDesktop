@@ -34,7 +34,7 @@ public sealed partial class AboutPage : Page
     private async void CheckUpdateBtn_Click(object sender, RoutedEventArgs e)
     {
         CheckUpdateBtn.IsEnabled = false;
-        CheckUpdateBtn.Content = Loc.GetString("AboutChecking.Text");
+        CheckUpdateBtn.Content = App.Localizer.GetLocalizedString("AboutChecking");
 
         try
         {
@@ -42,18 +42,18 @@ public sealed partial class AboutPage : Page
 
             if (latestRelease == null)
             {
-                await ShowDialogAsync(Loc.GetString("CommonInfo"), Loc.GetString("AboutLatest.Text"));
+                await ShowDialogAsync(App.Localizer.GetLocalizedString("CommonInfo"), App.Localizer.GetLocalizedString("AboutLatest"));
                 return;
             }
 
-            string content = string.Format(Loc.GetString("AboutNewVersionMsg"), latestRelease.TagName, UpdateService.CurrentVersion);
+            string content = string.Format(App.Localizer.GetLocalizedString("AboutNewVersionMsg"), latestRelease.TagName, UpdateService.CurrentVersion);
             
             var dialog = new ContentDialog
             {
-                Title = Loc.GetString("AboutNewVersionTitle"),
+                Title = App.Localizer.GetLocalizedString("AboutNewVersionTitle"),
                 Content = content,
-                PrimaryButtonText = Loc.GetString("AboutGoToDownload.Content"),
-                CloseButtonText = Loc.GetString("CommonCancel"),
+                PrimaryButtonText = App.Localizer.GetLocalizedString("AboutGoToDownload"),
+                CloseButtonText = App.Localizer.GetLocalizedString("CommonCancel"),
                 DefaultButton = ContentDialogButton.Primary,
                 XamlRoot = this.XamlRoot
             };
@@ -66,12 +66,12 @@ public sealed partial class AboutPage : Page
         catch (Exception ex)
         {
             AppLogger.Error("AboutPage", $"检查更新异常: {ex.Message}");
-            await ShowDialogAsync(Loc.GetString("CommonError"), Loc.GetString("AboutUpdateFailed.Text"));
+            await ShowDialogAsync(App.Localizer.GetLocalizedString("CommonError"), App.Localizer.GetLocalizedString("AboutUpdateFailed"));
         }
         finally
         {
             CheckUpdateBtn.IsEnabled = true;
-            CheckUpdateBtn.Content = Loc.GetString("AboutCheckUpdate.Content");
+            CheckUpdateBtn.Content = App.Localizer.GetLocalizedString("AboutCheckUpdate");
         }
     }
 
@@ -81,7 +81,7 @@ public sealed partial class AboutPage : Page
         {
             Title = title,
             Content = message,
-            CloseButtonText = Loc.GetString("CommonOK"),
+            CloseButtonText = App.Localizer.GetLocalizedString("CommonOK"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = this.XamlRoot
         };

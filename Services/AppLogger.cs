@@ -9,8 +9,10 @@ public static class AppLogger
 {
     private const string Prefix = "[FluentGit]";
 
-    // 修改这里：写到程序目录 Setting\logs 下
-    private static readonly string LogDir = Path.Combine(AppContext.BaseDirectory, "Setting", "logs");
+    // 【修复】改用 LocalApplicationData
+    private static readonly string LogDir = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "FluentGit", "logs");
     private static readonly string LogFile = Path.Combine(LogDir, "app.log");
 
     private static readonly object _lock = new();
@@ -18,14 +20,8 @@ public static class AppLogger
 
     static AppLogger()
     {
-        try
-        {
-            Directory.CreateDirectory(LogDir);
-        }
-        catch
-        {
-            _fileLoggingEnabled = false;
-        }
+        try { Directory.CreateDirectory(LogDir); }
+        catch { _fileLoggingEnabled = false; }
     }
 
     public static void OK(string tag, string message)      => Write("OK     ", tag, message);
@@ -36,10 +32,7 @@ public static class AppLogger
     private static void Write(string level, string tag, string message)
     {
         string line = $"{Prefix} [{level}] [{tag}] {message}";
-
-        // 输出到 VS 调试窗口
         Debug.WriteLine(line);
-        // 输出到终端控制台
         Console.WriteLine(line);
 
         if (!_fileLoggingEnabled) return;
@@ -52,9 +45,6 @@ public static class AppLogger
                 File.AppendAllText(LogFile, timestamped, Encoding.UTF8);
             }
         }
-        catch
-        {
-            // 忽略日志写入失败
-        }
+        catch { }
     }
 }

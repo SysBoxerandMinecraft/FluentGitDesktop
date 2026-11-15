@@ -28,7 +28,10 @@
                     <Border x:Name="ItemLanguage" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
                         <Grid ColumnSpacing="20">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                            <Image Grid.Column="0" Source="ms-appx:///Assets/File_Icon/Document/Language.png" Width="32" Height="32" Stretch="Uniform" VerticalAlignment="Center"/>
+                            
+                            <!-- 修改了这里：使用 FontIcon 替换 Image -->
+                            <FontIcon Grid.Column="0" Glyph="&#xE775;" FontSize="32" FontFamily="Segoe Fluent Icons,Segoe MDL2 Assets" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            
                             <StackPanel Grid.Column="1" Spacing="10">
                                 <TextBlock l:Uids.Uid="SettingsLanguageDesc" FontSize="15" FontWeight="SemiBold"/>
                                 <ComboBox x:Name="LanguageComboBox" HorizontalAlignment="Left" MinWidth="220" SelectionChanged="OnLanguageChanged">
