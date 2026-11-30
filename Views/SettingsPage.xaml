@@ -23,27 +23,6 @@
             <StackPanel Margin="30,6,30,30" Spacing="24">
                 <TextBlock x:Name="NoResultText" l:Uids.Uid="SettingsNoResult" FontSize="14" Foreground="Gray" Visibility="Collapsed" Margin="0,20,0,0"/>
 
-                <StackPanel x:Name="GroupLanguage" Spacing="10">
-                    <TextBlock l:Uids.Uid="SettingsLanguage" FontSize="20" FontWeight="SemiBold"/>
-                    <Border x:Name="ItemLanguage" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
-                        <Grid ColumnSpacing="20">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                            
-                            <!-- 修改了这里：使用 FontIcon 替换 Image -->
-                            <FontIcon Grid.Column="0" Glyph="&#xE775;" FontSize="32" FontFamily="Segoe Fluent Icons,Segoe MDL2 Assets" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                            
-                            <StackPanel Grid.Column="1" Spacing="10">
-                                <TextBlock l:Uids.Uid="SettingsLanguageDesc" FontSize="15" FontWeight="SemiBold"/>
-                                <ComboBox x:Name="LanguageComboBox" HorizontalAlignment="Left" MinWidth="220" SelectionChanged="OnLanguageChanged">
-                                    <ComboBoxItem Content="简体中文" Tag="zh-CN"/>
-                                    <ComboBoxItem Content="繁體中文" Tag="zh-TW"/>
-                                    <ComboBoxItem Content="English" Tag="en-US"/>
-                                </ComboBox>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
-                </StackPanel>
-
                 <StackPanel x:Name="GroupGit" Spacing="10">
                     <TextBlock l:Uids.Uid="SettingsGitGroup" FontSize="20" FontWeight="SemiBold"/>
                     <Border x:Name="ItemGitPath" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16">

@@ -158,8 +158,6 @@
   <data name="SettingsTitle.Text" xml:space="preserve"><value>設定</value></data>
   <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>搜尋設定選項</value></data>
   <data name="SettingsNoResult.Text" xml:space="preserve"><value>未找到符合的設定選項</value></data>
-  <data name="SettingsLanguage.Text" xml:space="preserve"><value>語言</value></data>
-  <data name="SettingsLanguageDesc.Text" xml:space="preserve"><value>選擇應用程式語言</value></data>
   <data name="SettingsTheme.Text" xml:space="preserve"><value>外觀</value></data>
   <data name="SettingsBackdrop.Text" xml:space="preserve"><value>視窗背景效果</value></data>
   <data name="SettingsGitPath.Text" xml:space="preserve"><value>Git 安裝路徑</value></data>
@@ -191,7 +189,6 @@
   <data name="SettingsToastGitInvalid" xml:space="preserve"><value>找到的 Git 未通過簽章驗證，可能不是官方版本</value></data>
   <data name="SettingsToastGitFound" xml:space="preserve"><value>已找到 Git：{0}</value></data>
   <data name="SettingsToastSearchError" xml:space="preserve"><value>尋找異常: {0}</value></data>
-  <data name="SettingsSearchTitleLanguage" xml:space="preserve"><value>語言設定</value></data>
   <data name="SettingsSearchTitleGit" xml:space="preserve"><value>Git 安裝路徑</value></data>
   <data name="SettingsSearchTitleBackdrop" xml:space="preserve"><value>視窗背景效果</value></data>
   <data name="SettingsSearchTitleFilter" xml:space="preserve"><value>過濾編譯產物 / 暫存檔案</value></data>

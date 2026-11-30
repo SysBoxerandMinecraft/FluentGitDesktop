@@ -14,7 +14,6 @@ namespace FluentGit.Views;
 
 public sealed partial class SettingsPage : Page
 {
-    private const string TAG = "SettingsPage";
     private bool _isUpdating = false;
     private readonly List<SearchEntry> _settings = new();
 
@@ -29,12 +28,6 @@ public sealed partial class SettingsPage : Page
         BuildSearchIndex();
         var settings = SettingsService.Load();
         _isUpdating = true;
-
-        string currentLang = settings.Language ?? "zh-CN";
-        foreach (var obj in LanguageComboBox.Items)
-        {
-            if (obj is ComboBoxItem item && (item.Tag as string) == currentLang) { LanguageComboBox.SelectedItem = item; break; }
-        }
 
         FilterArtifactsCheckBox.IsChecked = settings.FilterBuildArtifacts;
         string currentBackdrop = settings.BackdropType ?? "Default";
@@ -53,7 +46,6 @@ public sealed partial class SettingsPage : Page
     private void BuildSearchIndex()
     {
         _settings.Clear();
-        _settings.Add(new SearchEntry { Title = App.Localizer.GetLocalizedString("SettingsSearchTitleLanguage"), Keywords = new[] { "语言", "language", "i18n" }, Item = ItemLanguage, Group = GroupLanguage });
         _settings.Add(new SearchEntry { Title = App.Localizer.GetLocalizedString("SettingsSearchTitleGit"), Keywords = new[] { "git", "path", "install" }, Item = ItemGitPath, Group = GroupGit });
         _settings.Add(new SearchEntry { Title = App.Localizer.GetLocalizedString("SettingsSearchTitleBackdrop"), Keywords = new[] { "背景", "效果", "mica", "acrylic" }, Item = ItemBackdrop, Group = GroupAppearance });
         _settings.Add(new SearchEntry { Title = App.Localizer.GetLocalizedString("SettingsSearchTitleFilter"), Keywords = new[] { "过滤", "编译", "bin", "obj" }, Item = ItemFilterArtifacts, Group = GroupTreeView });
@@ -80,32 +72,6 @@ public sealed partial class SettingsPage : Page
         var matchedTitles = SearchService.ApplyFilter(_settings, query, out bool hasAnyMatch);
         NoResultText.Visibility = hasAnyMatch ? Visibility.Collapsed : Visibility.Visible;
         SearchBox.ItemsSource = matchedTitles.Count > 0 ? matchedTitles : null;
-    }
-
-    private async void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (_isUpdating) return;
-        if (LanguageComboBox.SelectedItem is not ComboBoxItem item) return;
-        if (item.Tag is not string langCode) return;
-
-        var settings = SettingsService.Load();
-        if (settings.Language == langCode) return;
-
-        settings.Language = langCode;
-        SettingsService.Save(settings);
-
-        // 实时切换语言：SetLanguage 会重新本地化所有通过 Uids.Uid 注册的控件
-        try
-        {
-            await App.Localizer.SetLanguage(langCode);
-        }
-        catch (Exception ex)
-        {
-            AppLogger.Error(TAG, $"切换语言失败: {ex.Message}");
-        }
-
-        // 刷新当前页面的搜索索引
-        BuildSearchIndex();
     }
 
     private void OnFilterArtifactsChecked(object sender, RoutedEventArgs e)
@@ -182,8 +148,8 @@ public sealed partial class SettingsPage : Page
                 return;
             }
             
-            // 【关键修复】重新加载一次最新的 settings，防止覆盖用户刚切换的语言
-            var latestSettings = SettingsService.Load(); 
+            // 重新加载一次最新的 settings，避免覆盖页面上刚保存的其他配置
+            var latestSettings = SettingsService.Load();
             latestSettings.GitPath = gitPath;
             SettingsService.Save(latestSettings);
 

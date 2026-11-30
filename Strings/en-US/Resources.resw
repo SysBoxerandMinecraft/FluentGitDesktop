@@ -159,8 +159,6 @@
   <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
   <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Search settings</value></data>
   <data name="SettingsNoResult.Text" xml:space="preserve"><value>No matching settings found</value></data>
-  <data name="SettingsLanguage.Text" xml:space="preserve"><value>Language</value></data>
-  <data name="SettingsLanguageDesc.Text" xml:space="preserve"><value>Select the app language</value></data>
   <data name="SettingsTheme.Text" xml:space="preserve"><value>Appearance</value></data>
   <data name="SettingsBackdrop.Text" xml:space="preserve"><value>Window backdrop effect</value></data>
   <data name="SettingsGitPath.Text" xml:space="preserve"><value>Git installation path</value></data>
@@ -192,7 +190,6 @@
   <data name="SettingsToastGitInvalid" xml:space="preserve"><value>The found Git failed signature verification and may not be the official version.</value></data>
   <data name="SettingsToastGitFound" xml:space="preserve"><value>Git found: {0}</value></data>
   <data name="SettingsToastSearchError" xml:space="preserve"><value>Search error: {0}</value></data>
-  <data name="SettingsSearchTitleLanguage" xml:space="preserve"><value>Language Settings</value></data>
   <data name="SettingsSearchTitleGit" xml:space="preserve"><value>Git installation path</value></data>
   <data name="SettingsSearchTitleBackdrop" xml:space="preserve"><value>Window backdrop effect</value></data>
   <data name="SettingsSearchTitleFilter" xml:space="preserve"><value>Filter build artifacts / temporary files</value></data>

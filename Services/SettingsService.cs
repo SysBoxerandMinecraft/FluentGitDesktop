@@ -14,7 +14,6 @@ public class AppSettings
     public string? AppTheme { get; set; }
     public bool FilterBuildArtifacts { get; set; } = true;
     public string? BackdropType { get; set; }
-    public string? Language { get; set; } = "zh-CN"; 
     public List<string> RecentRepos { get; set; } = new();
 }
 
@@ -53,7 +52,6 @@ public static class SettingsService
                 var settings = JsonSerializer.Deserialize<AppSettings>(json);
                 if (settings != null)
                 {
-                    if (string.IsNullOrEmpty(settings.Language)) settings.Language = "zh-CN";
                     settings.RecentRepos = settings.RecentRepos.Where(Directory.Exists).ToList();
                     return settings;
                 }
